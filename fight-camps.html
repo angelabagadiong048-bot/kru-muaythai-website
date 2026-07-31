@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fights and Camps — Kru Muay Thai, Phuket</title>
+<meta name="description" content="Fight training for individuals, and camps for visiting teams and national squads. The Malaysia national Muay Thai team trains here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.className+=" js"</script>
+<!--CSS_START--><style>
+/* ==========================================================================
+   KRU MUAY THAI — Design System
+   Palette B + amendments. Light-dominant. Gold is ceremonial only.
+   ========================================================================== */
+
+/* ---------- TOKENS ---------- */
+:root {
+  /* Colour */
+  --ink:        #1D1D1E;
+  --ink-soft:   #3A3A3C;
+  --deep-red:   #620A1A;
+  --strike:     #A31E21;
+  --gold:       #C6953F;   /* ceremonial marks only */
+  --gold-lg:    #A18052;   /* gold over larger areas */
+  --greige:     #C4B8AB;
+  --greige-dim: #D8D0C6;
+  --cream:      #E9E3D6;   /* primary page ground */
+  --paper:      #F9F7F5;   /* lifted surfaces */
+
+  /* Type */
+  --display: 'Anton', 'Arial Narrow', sans-serif;
+  --story:   'Fraunces', Georgia, serif;
+  --ui:      'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --thai:    'Noto Sans Thai', var(--ui);
+
+  /* Scale */
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  --step-1:  clamp(1.25rem, 1.15rem + 0.5vw, 1.6rem);
+  --step-2:  clamp(1.6rem, 1.4rem + 1vw, 2.4rem);
+  --step-3:  clamp(2.1rem, 1.6rem + 2.2vw, 3.8rem);
+  --step-4:  clamp(2.8rem, 1.8rem + 4.5vw, 6.5rem);
+  --step-5:  clamp(3.4rem, 1.9rem + 7vw, 9rem);
+
+  /* Space */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --section-y: clamp(4rem, 9vw, 9rem);
+  --max: 1320px;
+  --measure: 62ch;
+  --header-h: 73px; /* 72px bar + 1px border — hero pulls up by this to sit under it */
+}
+
+/* ---------- RESET ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: var(--ui);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, video, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul, ol { list-style: none; padding: 0; }
+
+/* ---------- LAYOUT ---------- */
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.wrap--narrow { max-width: 860px; }
+.section { padding-block: var(--section-y); position: relative; }
+.section--tight { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+
+/* Grounds */
+.g-cream  { background: var(--cream); color: var(--ink); }
+.g-paper  { background: var(--paper); color: var(--ink); }
+.g-ink    { background: var(--ink); color: var(--cream); }
+.g-red    { background: var(--deep-red); color: var(--cream); }
+
+.g-ink .eyebrow, .g-red .eyebrow { color: var(--gold); }
+.g-ink a:hover, .g-red a:hover { color: var(--gold); }
+
+/* ---------- TYPE ---------- */
+.display {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 0.95; /* Anton has a tall cap height — tighter than this collides on <br> */
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+.d1 { font-size: var(--step-5); }
+.d2 { font-size: var(--step-4); }
+.d3 { font-size: var(--step-3); }
+.d4 { font-size: var(--step-2); }
+
+.story {
+  font-family: var(--story);
+  font-weight: 400;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  font-size: var(--step-3);
+}
+.story--sm { font-size: var(--step-2); line-height: 1.35; }
+
+.lede { font-size: var(--step-1); line-height: 1.55; max-width: var(--measure); }
+.body { max-width: var(--measure); }
+.body + .body { margin-top: 1.1em; }
+.small { font-size: var(--step--1); }
+.muted { color: var(--ink-soft); }
+.g-ink .muted, .g-red .muted { color: var(--greige); }
+
+.eyebrow {
+  font-family: var(--ui);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--strike);
+  display: block;
+  margin-bottom: 1.4rem;
+}
+
+.th { font-family: var(--thai); font-weight: 500; }
+
+/* Gold = ceremonial. Kru names, titles, lineage, sacred moments. Nothing else. */
+.gold { color: var(--gold); }
+.gold-lg { color: var(--gold-lg); }
+
+.rule { height: 1px; background: var(--greige); border: 0; margin-block: 3rem; }
+.g-ink .rule, .g-red .rule { background: rgba(198,149,63,0.32); }
+
+/* ---------- HEADER ---------- */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(233,227,214,0.9);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--greige);
+  transition: background .3s, border-color .3s;
+}
+.header--over {
+  background: transparent; border-bottom-color: transparent; color: var(--cream);
+}
+.header__inner { display: flex; align-items: center; justify-content: space-between; gap: 2rem; height: 72px; }
+.logo { font-family: var(--display); font-size: 1.65rem; letter-spacing: 0.02em; color: var(--strike); line-height: 1; }
+.header--over .logo { color: var(--cream); }
+.logo small { display: block; font-family: var(--ui); font-size: 0.52rem; letter-spacing: 0.3em; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.header--over .logo small { color: var(--greige); }
+
+.nav { display: flex; align-items: center; gap: clamp(1rem, 2vw, 2rem); }
+.nav a {
+  font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  padding-block: 0.4rem; border-bottom: 2px solid transparent; transition: border-color .2s, color .2s;
+}
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--strike); }
+.header--over .nav a:hover { border-bottom-color: var(--gold); }
+
+.nav-toggle { display: none; }
+
+/* ---------- BUTTONS ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-family: var(--ui); font-size: 0.82rem; font-weight: 600;
+  letter-spacing: 0.11em; text-transform: uppercase;
+  padding: 1rem 1.9rem; border: 2px solid transparent;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary { background: var(--strike); color: var(--paper); }
+.btn--primary:hover { background: var(--deep-red); }
+.btn--ghost { border-color: currentColor; }
+.btn--ghost:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.g-ink .btn--ghost:hover, .g-red .btn--ghost:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
+.btn-row { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+
+.link-more {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-size: 0.8rem; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase;
+  border-bottom: 2px solid var(--strike); padding-bottom: 3px; margin-top: 2rem;
+}
+.link-more:hover { gap: 0.9rem; }
+.g-ink .link-more, .g-red .link-more { border-bottom-color: var(--gold); }
+
+/* ==========================================================================
+   IMAGE PLACEHOLDER SLOTS
+   Replace each .img-slot with <img src="..." alt="..."> when assets arrive.
+   The data-id maps to IMAGES.md.
+   ========================================================================== */
+.img-slot {
+  position: relative;
+  background: var(--greige-dim);
+  border: 1px dashed var(--gold-lg);
+  display: grid; place-items: center;
+  overflow: hidden;
+  min-height: 180px;
+}
+.g-ink .img-slot, .g-red .img-slot { background: rgba(255,255,255,0.055); border-color: rgba(198,149,63,0.45); }
+.img-slot::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: repeating-linear-gradient(45deg, transparent 0 14px, rgba(161,128,82,0.07) 14px 28px);
+}
+.img-slot__label { position: relative; text-align: center; padding: 1.5rem; max-width: 34ch; }
+.img-slot__id {
+  display: inline-block; font-family: var(--display); font-size: 0.9rem; letter-spacing: 0.1em;
+  color: var(--strike); background: var(--paper); padding: 0.25rem 0.7rem; margin-bottom: 0.7rem;
+}
+.g-ink .img-slot__id, .g-red .img-slot__id { background: var(--ink); color: var(--gold); }
+.img-slot__desc { display: block; font-size: 0.82rem; line-height: 1.45; color: var(--ink-soft); }
+.g-ink .img-slot__desc, .g-red .img-slot__desc { color: var(--greige); }
+.img-slot__spec { display: block; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-lg); margin-top: 0.6rem; }
+
+.r-16-9  { aspect-ratio: 16/9; }
+.r-4-3   { aspect-ratio: 4/3; }
+.r-1-1   { aspect-ratio: 1/1; }
+.r-3-4   { aspect-ratio: 3/4; }
+.r-2-3   { aspect-ratio: 2/3; }
+.r-21-9  { aspect-ratio: 21/9; }
+
+/* ---------- HERO ----------
+   Pulled up under the sticky header so the transparent header state has a dark
+   backdrop. Without this the cream logo/nav sit on the cream page and vanish. */
+.hero {
+  position: relative; min-height: 92vh;
+  margin-top: calc(-1 * var(--header-h));
+  padding-top: var(--header-h);
+  display: grid; align-items: end;
+  background: var(--ink); color: var(--cream); overflow: hidden;
+}
+.hero__media { position: absolute; inset: 0; }
+.hero__media .img-slot { width: 100%; height: 100%; border: none; align-items: start; }
+/* Keep the placeholder caption clear of the headline */
+.hero__media .img-slot__label { align-self: start; margin-top: calc(var(--header-h) + 1rem); }
+.hero__media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(29,29,30,0.55) 0%, rgba(29,29,30,0.25) 40%, rgba(29,29,30,0.92) 100%);
+}
+.hero__inner { position: relative; z-index: 2; padding-block: clamp(3rem, 8vw, 7rem); }
+.hero__tagline { font-family: var(--display); font-size: var(--step-5); line-height: 0.95; text-transform: uppercase; }
+.hero__tagline em { font-style: normal; color: var(--gold); }
+.hero__sub { margin-top: 1.8rem; max-width: 48ch; font-size: var(--step-1); color: var(--greige); }
+
+/* ---------- STREET STRIP ---------- */
+.strip { border-block: 1px solid var(--greige); }
+.strip__inner { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; padding-block: 1.6rem; }
+.strip__key { font-family: var(--display); font-size: var(--step-1); text-transform: uppercase; }
+.strip__val { font-size: 0.9rem; letter-spacing: 0.05em; color: var(--ink-soft); }
+
+/* ---------- GRIDS ---------- */
+.grid { display: grid; gap: clamp(1rem, 2.4vw, 2rem); }
+.grid--2 { grid-template-columns: repeat(2, 1fr); }
+.grid--3 { grid-template-columns: repeat(3, 1fr); }
+.grid--4 { grid-template-columns: repeat(4, 1fr); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.split--wide-l { grid-template-columns: 1.25fr 1fr; }
+.split--wide-r { grid-template-columns: 1fr 1.25fr; }
+
+/* ---------- KRU CARDS ---------- */
+.kru-card { position: relative; }
+.kru-card .img-slot { margin-bottom: 1.1rem; }
+.kru-card__name { font-family: var(--display); font-size: var(--step-2); color: var(--gold-lg); text-transform: uppercase; line-height: 1; }
+.g-ink .kru-card__name { color: var(--gold); }
+.kru-card__role { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--strike); margin-top: 0.5rem; }
+.kru-card__line { margin-top: 0.7rem; font-size: 0.94rem; color: var(--ink-soft); }
+.g-ink .kru-card__line { color: var(--greige); }
+
+/* Full kru profile block */
+.kru-profile { display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(1.5rem, 4vw, 4rem); align-items: start; padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--greige); }
+.kru-profile:first-of-type { border-top: none; }
+.kru-profile__name { font-family: var(--display); font-size: var(--step-3); color: var(--gold-lg); text-transform: uppercase; line-height: 0.95; }
+.kru-profile__title { font-family: var(--story); font-size: var(--step-1); font-style: italic; margin-top: 0.3rem; }
+.creds { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1.4rem; }
+.cred {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  border: 1px solid var(--gold-lg); color: var(--gold-lg); padding: 0.4rem 0.8rem;
+}
+.cred--hero { background: var(--gold-lg); color: var(--paper); }
+
+/* ---------- PROOF ---------- */
+.proof__lead { font-family: var(--display); font-size: var(--step-3); text-transform: uppercase; line-height: 0.95; max-width: 20ch; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+.stat__n { font-family: var(--display); font-size: var(--step-3); color: var(--gold); line-height: 1; }
+.stat__l { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 0.6rem; color: var(--greige); }
+
+/* ---------- PROGRAM CARDS ---------- */
+.prog { background: var(--paper); padding: clamp(1.5rem, 3vw, 2.2rem); display: flex; flex-direction: column; height: 100%; border-top: 3px solid var(--strike); }
+.prog__name { font-family: var(--display); font-size: var(--step-1); text-transform: uppercase; line-height: 1.05; }
+.prog__desc { margin-top: 0.9rem; font-size: 0.94rem; color: var(--ink-soft); flex: 1; }
+.prog__price { margin-top: 1.6rem; font-family: var(--display); font-size: var(--step-2); color: var(--strike); }
+.prog__price small { font-family: var(--ui); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); display: block; font-weight: 600; }
+
+/* ---------- STEPS ---------- */
+.steps { counter-reset: s; display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); grid-template-columns: repeat(3, 1fr); margin-top: 3.5rem; }
+.step { counter-increment: s; position: relative; padding-top: 2.8rem; border-top: 1px solid rgba(198,149,63,0.35); }
+.step::before {
+  content: counter(s, decimal-leading-zero);
+  position: absolute; top: 1rem; left: 0;
+  font-family: var(--display); font-size: 1.1rem; color: var(--gold); letter-spacing: 0.1em;
+}
+.step__t { font-family: var(--display); font-size: var(--step-1); text-transform: uppercase; line-height: 1.05; }
+.step__d { margin-top: 0.8rem; font-size: 0.94rem; color: var(--greige); }
+
+/* ---------- PRICING TABLE ---------- */
+.ptable { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+.ptable caption { text-align: left; font-family: var(--display); font-size: var(--step-1); text-transform: uppercase; padding-bottom: 1rem; }
+.ptable th, .ptable td { text-align: left; padding: 1.05rem 1rem; border-bottom: 1px solid var(--greige); }
+.ptable th { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+.ptable td:last-child { text-align: right; font-family: var(--display); font-size: var(--step-1); color: var(--strike); white-space: nowrap; }
+.ptable tr:hover td { background: var(--paper); }
+
+/* ---------- SCHEDULE ---------- */
+.sched { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin-top: 2rem; }
+.sched__block { background: var(--paper); padding: clamp(1.4rem, 3vw, 2rem); border-left: 3px solid var(--gold-lg); }
+.sched__day { font-family: var(--display); font-size: var(--step-1); text-transform: uppercase; }
+.sched__row { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.7rem; border-bottom: 1px solid var(--greige); font-size: 0.94rem; }
+.sched__row:last-child { border-bottom: none; }
+.sched__row span:first-child { font-weight: 600; font-variant-numeric: tabular-nums; }
+.sched__row span:last-child { color: var(--ink-soft); }
+
+/* ---------- QUOTES ---------- */
+.quote { background: var(--paper); padding: clamp(1.6rem, 3vw, 2.4rem); display: flex; flex-direction: column; height: 100%; }
+.quote__mark { font-family: var(--story); font-size: 3rem; line-height: 0.6; color: var(--gold-lg); }
+.quote__text { font-family: var(--story); font-size: var(--step-1); line-height: 1.45; margin-top: 1rem; flex: 1; }
+.quote__by { margin-top: 1.5rem; font-size: 0.76rem; letter-spacing: 0.13em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* ---------- REVIEWS ---------- */
+.rating { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2.5rem; }
+.rating__score { font-family: var(--display); font-size: var(--step-4); line-height: 1; color: var(--strike); }
+.rating__stars { font-size: 1.4rem; color: var(--gold-lg); letter-spacing: 0.15em; }
+.rating__meta { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); }
+
+/* Masonry-style flow so reviews of different lengths pack tightly */
+.reviews-grid { columns: 3; column-gap: clamp(1rem, 2.4vw, 2rem); margin-top: 3rem; }
+.reviews-grid .quote { break-inside: avoid; margin-bottom: clamp(1rem, 2.4vw, 2rem); display: block; }
+.quote__source { font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-lg); display: block; margin-top: 0.3rem; }
+.quote__rating { color: var(--gold-lg); letter-spacing: 0.1em; font-size: 0.9rem; margin-bottom: 0.6rem; }
+
+@media (max-width: 1024px) { .reviews-grid { columns: 2; } }
+@media (max-width: 640px)  { .reviews-grid { columns: 1; } }
+
+/* ---------- MOSAIC (community) ---------- */
+.mosaic { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(0.6rem, 1.4vw, 1rem); margin-top: 3rem; }
+.mosaic > *:nth-child(1) { grid-column: span 4; }
+.mosaic > *:nth-child(2) { grid-column: span 2; }
+.mosaic > *:nth-child(3) { grid-column: span 2; }
+.mosaic > *:nth-child(4) { grid-column: span 2; }
+.mosaic > *:nth-child(5) { grid-column: span 2; }
+.mosaic > *:nth-child(6) { grid-column: span 3; }
+.mosaic > *:nth-child(7) { grid-column: span 3; }
+
+/* ---------- FAQ ---------- */
+.faq { border-top: 1px solid var(--greige); }
+.faq__q { width: 100%; text-align: left; display: flex; justify-content: space-between; gap: 2rem; align-items: center;
+  padding-block: 1.4rem; font-family: var(--display); font-size: var(--step-1); text-transform: uppercase; line-height: 1.1; }
+.faq__q::after { content: "+"; font-family: var(--ui); font-weight: 400; color: var(--strike); flex: none; transition: transform .25s; }
+.faq[open] .faq__q::after { transform: rotate(45deg); }
+.faq__a { padding-bottom: 1.6rem; max-width: var(--measure); color: var(--ink-soft); }
+.faq summary::-webkit-details-marker { display: none; }
+
+/* ---------- CTA BAND ---------- */
+.cta-band { text-align: center; }
+.cta-band .display { max-width: 16ch; margin-inline: auto; }
+
+/* ---------- FOOTER ---------- */
+.footer { background: var(--ink); color: var(--greige); padding-block: clamp(3rem, 6vw, 5rem) 2rem; }
+.footer a:hover { color: var(--gold); }
+.footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 2.5rem; }
+.footer__h { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.1rem; }
+.footer li { padding-block: 0.32rem; font-size: 0.92rem; }
+.footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+  margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(198,149,63,0.25); font-size: 0.78rem; }
+
+/* ---------- STICKY MOBILE CTA ---------- */
+.sticky-cta { display: none; }
+
+/* ---------- REVEAL ----------
+   Scoped to .js so content is ALWAYS visible if JavaScript fails to load.
+   Never hide content by default. */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2,.7,.3,1), transform .8s cubic-bezier(.2,.7,.3,1); }
+.js .reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .grid--4 { grid-template-columns: repeat(2, 1fr); }
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 860px) {
+  .nav-toggle {
+    display: block; font-family: var(--display); font-size: 0.9rem;
+    letter-spacing: 0.12em; text-transform: uppercase; border: 2px solid currentColor; padding: 0.4rem 0.8rem;
+  }
+  .nav {
+    position: fixed; inset: 72px 0 auto 0;
+    background: var(--ink); color: var(--cream);
+    flex-direction: column; align-items: flex-start;
+    gap: 0; padding: 1.5rem var(--gutter) 2.5rem;
+    transform: translateY(-120%); transition: transform .35s cubic-bezier(.2,.7,.3,1);
+    border-bottom: 3px solid var(--strike);
+  }
+  .nav[data-open="true"] { transform: none; }
+  .nav a { font-size: 1.15rem; width: 100%; padding-block: 0.85rem; border-bottom: 1px solid rgba(198,149,63,0.2); }
+  .nav .btn { margin-top: 1.2rem; width: 100%; justify-content: center; }
+
+  .split, .split--wide-l, .split--wide-r, .grid--2, .grid--3, .grid--4, .sched { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .kru-profile { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .mosaic { grid-template-columns: repeat(2, 1fr); }
+  .mosaic > * { grid-column: span 1 !important; }
+  .mosaic > *:nth-child(1) { grid-column: span 2 !important; }
+
+  .hero { min-height: 88vh; }
+
+  .sticky-cta {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: var(--strike); color: var(--paper); text-align: center;
+    padding: 1rem; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  body { padding-bottom: 52px; }
+  .footer { padding-bottom: 4.5rem; }
+}
+
+@media (max-width: 520px) {
+  .stats { grid-template-columns: 1fr; }
+  .footer__grid { grid-template-columns: 1fr; }
+  .ptable th:nth-child(2), .ptable td:nth-child(2) { display: none; }
+}
+</style><!--CSS_END-->
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header__inner">
+    <a href="index.html" class="logo">KRU<small>MUAY THAI</small></a>
+    <button class="nav-toggle" aria-expanded="false">Menu</button>
+    <nav class="nav">
+      <a href="krus.html">The Krus</a>
+      <a href="training.html">Training</a>
+      <a href="fight-camps.html" aria-current="page">Fight &amp; Camps</a>
+      <a href="reviews.html">Reviews</a>
+      <a href="story.html">Our Story</a>
+      <a href="contact.html" class="btn btn--primary">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="section g-ink">
+  <div class="wrap">
+    <p class="eyebrow reveal">If you want to fight</p>
+    <h1 class="display d2 reveal" style="max-width:16ch">You do not ask us for a fight.</h1>
+    <p class="lede reveal" style="margin-top:2rem;color:var(--greige)">Not everybody who trains here fights. Your Kru decides when you are ready. He has done this for many years, and he will tell you the truth.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <h2 class="step__t">You train</h2>
+        <p class="step__d">You come to class and you train. Your Kru watches how you move, and how you train when you are tired.</p>
+      </div>
+      <div class="step reveal">
+        <h2 class="step__t">Your Kru decides</h2>
+        <p class="step__d">When your Kru says you are ready, you are ready. If he says not yet, he will tell you what to work on.</p>
+      </div>
+      <div class="step reveal">
+        <h2 class="step__t">We go with you</h2>
+        <p class="step__d">We find you a real fight at a real stadium. We arrange the match and your weight. Your Kru stands in your corner.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<figure class="img-slot r-21-9 reveal">
+  <figcaption class="img-slot__label">
+    <span class="img-slot__id">IMG-13</span>
+    <span class="img-slot__desc">Fight night. A Kru in the corner, or a fighter walking to the ring. If you have no photo, use pad training in evening light.</span>
+    <span class="img-slot__spec">21:9 · full width</span>
+  </figcaption>
+</figure>
+
+<section class="section g-cream">
+  <div class="wrap split split--wide-l">
+    <div class="reveal">
+      <p class="eyebrow">Fight camps</p>
+      <h2 class="display d3">Training for<br>a real fight.</h2>
+      <p class="body" style="margin-top:1.8rem">A fight camp is different from normal training. You train more. You spar more. Everything is planned for one date.</p>
+      <p class="body">We plan your weight, your conditioning and your tactics for your opponent.</p>
+      <p class="body">One Kru takes care of your camp from the first day to the fight. The same Kru stands in your corner.</p>
+      <p class="small muted"><em>[Placeholder — camp length, what is included, price.]</em></p>
+      <a href="contact.html" class="link-more">Ask about a fight camp →</a>
+    </div>
+    <figure class="img-slot r-4-3 reveal">
+      <figcaption class="img-slot__label">
+        <span class="img-slot__id">IMG-14</span>
+        <span class="img-slot__desc">Hard pad training. Sweat, full effort, Kru pushing the pace.</span>
+        <span class="img-slot__spec">4:3</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section g-red">
+  <div class="wrap">
+    <div class="split" style="align-items:start">
+      <div class="reveal">
+        <p class="eyebrow">Team camps</p>
+        <h2 class="display d2" style="max-width:15ch">The Malaysia national team trains here.</h2>
+      </div>
+      <div class="reveal">
+        <p class="body">We host visiting teams for two weeks or longer. National teams, university teams, and groups from other gyms.</p>
+        <p class="body">The Malaysia national Muay Thai team chose our gym for their camp.</p>
+        <p class="body">We plan the camp around what your team needs: session times, sparring partners, conditioning, weight, rooms near the gym, and transport. We have six Krus, so a large group still gets attention.</p>
+        <p class="small muted"><em>[Placeholder — camp length, group size, price.]</em></p>
+        <a href="contact.html" class="link-more">Ask about a team camp →</a>
+      </div>
+    </div>
+    <div class="grid grid--2" style="margin-top:3.5rem">
+      <figure class="img-slot r-16-9 reveal">
+        <figcaption class="img-slot__label">
+          <span class="img-slot__id">IMG-15</span>
+          <span class="img-slot__desc">⚡ URGENT — the Malaysia team training. Wide photo of the whole team.</span>
+          <span class="img-slot__spec">16:9</span>
+        </figcaption>
+      </figure>
+      <figure class="img-slot r-16-9 reveal">
+        <figcaption class="img-slot__label">
+          <span class="img-slot__id">IMG-16</span>
+          <span class="img-slot__desc">⚡ URGENT — the Malaysia team with the Krus. Group photo, team kit visible.</span>
+          <span class="img-slot__spec">16:9</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section g-cream">
+  <div class="wrap split">
+    <figure class="img-slot r-3-4 reveal">
+      <figcaption class="img-slot__label">
+        <span class="img-slot__id">IMG-17</span>
+        <span class="img-slot__desc">Stadium photo. Ropes, corner, lights. Or gloves being tied before a fight.</span>
+        <span class="img-slot__spec">3:4</span>
+      </figcaption>
+    </figure>
+    <div class="reveal">
+      <p class="eyebrow">Where you will fight</p>
+      <h2 class="display d3">Real fights.<br>Real stadiums.</h2>
+      <p class="body" style="margin-top:1.8rem">We work with stadiums in Phuket and in the south of Thailand. Your Kru chooses a fight that fits you: the right opponent, the right weight, the right night.</p>
+      <p class="body">The name of the stadium matters less than the opponent. A bad first fight in a famous stadium is worse than a good first fight in a small one.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section g-ink cta-band">
+  <div class="wrap reveal">
+    <h2 class="display d2">Tell us what you<br>are training for.</h2>
+    <p class="lede muted" style="margin:1.5rem auto 0">Fight camps for one person. Camps for teams and national squads. Tell us who is coming and when.</p>
+    <div class="btn-row" style="justify-content:center">
+      <a href="contact.html" class="btn btn--primary">Contact us</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <a href="index.html" class="logo" style="color:var(--strike)">KRU<small style="color:var(--greige)">MUAY THAI</small></a>
+        <p class="th gold" style="margin-top:.6rem;font-size:1.05rem">ครูมวยไทยยิม</p>
+        <p class="small" style="margin-top:1rem;max-width:32ch">A Thai gym in Phuket. We teach only Muay Thai.</p>
+      </div>
+      <div>
+        <p class="footer__h">Pages</p>
+        <ul>
+          <li><a href="krus.html">The Krus</a></li>
+          <li><a href="training.html">Training</a></li>
+          <li><a href="fight-camps.html">Fight &amp; Camps</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="story.html">Our Story</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__h">Address</p>
+        <ul>
+          <li>21/5 Soi Ta-iad</li>
+          <li>Chalong, Mueang Phuket</li>
+          <li>Phuket 83130</li>
+          <li><a href="https://maps.app.goo.gl/yvQnj4EPRqipnXfB6" target="_blank" rel="noopener">Open in Maps →</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__h">Contact</p>
+        <ul>
+          <li><a href="tel:+66966959616">+66 96 695 9616</a></li>
+          <li><a href="https://www.instagram.com/krumuaythaiphuket/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61589841341706" target="_blank" rel="noopener">Facebook</a></li>
+          <li>[LINE ID — to add]</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Kru Muay Thai Gym</span>
+      <span>Come find your Kru.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="contact.html" class="sticky-cta">Contact us</a>
+
+<!--JS_START--><script>
+/* KRU MUAY THAI — interactions */
+
+// --- Mobile nav ---
+const toggle = document.querySelector('.nav-toggle');
+const nav = document.querySelector('.nav');
+if (toggle && nav) {
+  toggle.addEventListener('click', () => {
+    const open = nav.dataset.open === 'true';
+    nav.dataset.open = String(!open);
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.textContent = open ? 'Menu' : 'Close';
+  });
+  nav.addEventListener('click', (e) => {
+    if (e.target.tagName === 'A') {
+      nav.dataset.open = 'false';
+      toggle.textContent = 'Menu';
+    }
+  });
+}
+
+// --- Transparent header over hero, solid after ---
+const header = document.querySelector('.header');
+const hero = document.querySelector('.hero');
+if (header && hero) {
+  const io = new IntersectionObserver(
+    ([entry]) => header.classList.toggle('header--over', entry.intersectionRatio > 0.12),
+    { threshold: [0, 0.12, 0.5] }
+  );
+  io.observe(hero);
+}
+
+// --- Scroll reveal ---
+// Append ?static to any URL to show everything immediately with no animation.
+// Useful for screenshots, PDF export, and reviewing full-page layout.
+const reveals = document.querySelectorAll('.reveal');
+const staticMode = location.search.includes('static');
+if (staticMode) {
+  reveals.forEach((el) => el.classList.add('in'));
+  document.documentElement.style.scrollBehavior = 'auto';
+} else if (reveals.length) {
+  const ro = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        ro.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  reveals.forEach((el, i) => {
+    el.style.transitionDelay = `${Math.min(i % 4, 3) * 90}ms`;
+    ro.observe(el);
+  });
+}
+</script><!--JS_END-->
+</body>
+</html>
