@@ -220,6 +220,11 @@ ul, ol { list-style: none; padding: 0; }
 .r-2-3   { aspect-ratio: 2/3; }
 .r-21-9  { aspect-ratio: 21/9; }
 
+/* Real images dropped into a ratio slot fill it and crop, never distort.
+   Beats the element selector in the reset, so height:auto doesn't win. */
+img[class*="r-"] { width: 100%; height: 100%; object-fit: cover; background: var(--greige-dim); }
+.kru-card img { margin-bottom: 1.1rem; }
+
 /* ---------- HERO ----------
    Pulled up under the sticky header so the transparent header state has a dark
    backdrop. Without this the cream logo/nav sit on the cream page and vanish. */
@@ -231,6 +236,7 @@ ul, ol { list-style: none; padding: 0; }
   background: var(--ink); color: var(--cream); overflow: hidden;
 }
 .hero__media { position: absolute; inset: 0; }
+.hero__video { width: 100%; height: 100%; object-fit: cover; }
 .hero__media .img-slot { width: 100%; height: 100%; border: none; align-items: start; }
 /* Keep the placeholder caption clear of the headline */
 .hero__media .img-slot__label { align-self: start; margin-top: calc(var(--header-h) + 1rem); }

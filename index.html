@@ -220,6 +220,11 @@ ul, ol { list-style: none; padding: 0; }
 .r-2-3   { aspect-ratio: 2/3; }
 .r-21-9  { aspect-ratio: 21/9; }
 
+/* Real images dropped into a ratio slot fill it and crop, never distort.
+   Beats the element selector in the reset, so height:auto doesn't win. */
+img[class*="r-"] { width: 100%; height: 100%; object-fit: cover; background: var(--greige-dim); }
+.kru-card img { margin-bottom: 1.1rem; }
+
 /* ---------- HERO ----------
    Pulled up under the sticky header so the transparent header state has a dark
    backdrop. Without this the cream logo/nav sit on the cream page and vanish. */
@@ -231,6 +236,7 @@ ul, ol { list-style: none; padding: 0; }
   background: var(--ink); color: var(--cream); overflow: hidden;
 }
 .hero__media { position: absolute; inset: 0; }
+.hero__video { width: 100%; height: 100%; object-fit: cover; }
 .hero__media .img-slot { width: 100%; height: 100%; border: none; align-items: start; }
 /* Keep the placeholder caption clear of the headline */
 .hero__media .img-slot__label { align-self: start; margin-top: calc(var(--header-h) + 1rem); }
@@ -460,13 +466,9 @@ ul, ol { list-style: none; padding: 0; }
 <section class="hero">
   <div class="hero__media">
     <!-- REPLACE WITH: <video autoplay muted loop playsinline poster="..."><source src="assets/video/hero.mp4" type="video/mp4"></video> -->
-    <figure class="img-slot">
-      <figcaption class="img-slot__label">
-        <span class="img-slot__id">VID-01</span>
-        <span class="img-slot__desc">Video of the gym during training. Bag work, a Kru holding pads, afternoon light. No sound, plays automatically.</span>
-        <span class="img-slot__spec">Full-bleed · convert .MOV → .mp4</span>
-      </figcaption>
-    </figure>
+    <video class="hero__video" autoplay muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg">
+        <source src="assets/video/hero.mp4" type="video/mp4">
+      </video>
   </div>
   <div class="wrap hero__inner">
     <p class="eyebrow" style="color:var(--gold)">Soi Ta-iad · Chalong · Phuket</p>
@@ -499,13 +501,7 @@ ul, ol { list-style: none; padding: 0; }
       <p class="body">We named our gym after him. <span class="th gold-lg">ครู</span></p>
       <a href="story.html" class="link-more">Our story →</a>
     </div>
-    <figure class="img-slot r-3-4 reveal">
-      <figcaption class="img-slot__label">
-        <span class="img-slot__id">IMG-01</span>
-        <span class="img-slot__desc">A Kru watching a student train. Two people in the photo.</span>
-        <span class="img-slot__spec">3:4 portrait · natural light</span>
-      </figcaption>
-    </figure>
+    <img src="assets/img/img-01.jpg" alt="A Kru holding pads for a student at Kru Muay Thai gym" class="r-3-4 reveal" loading="lazy" decoding="async">
   </div>
 </section>
 
@@ -574,12 +570,12 @@ ul, ol { list-style: none; padding: 0; }
     </div>
     <div class="reveal">
       <figure class="img-slot r-4-3">
-        <figcaption class="img-slot__label">
-          <span class="img-slot__id">IMG-02</span>
-          <span class="img-slot__desc">⚡ URGENT — the Malaysia national team training here. Group photo with the Krus.</span>
-          <span class="img-slot__spec">4:3</span>
-        </figcaption>
-      </figure>
+          <figcaption class="img-slot__label">
+            <span class="img-slot__id">IMG-02</span>
+            <span class="img-slot__desc">⚡ The Malaysia national team training here. Group photo with the Krus. Must be a real photo of that team — do not substitute.</span>
+            <span class="img-slot__spec">4:3</span>
+          </figcaption>
+        </figure>
       <div class="stats">
         <div><div class="stat__n">200+</div><div class="stat__l">Fights · Kru Maew</div></div>
         <div><div class="stat__n">6</div><div class="stat__l">Krus</div></div>
@@ -653,13 +649,7 @@ ul, ol { list-style: none; padding: 0; }
 <!-- §8 HISTORY -->
 <section class="section g-ink" style="border-top:1px solid rgba(198,149,63,.25)">
   <div class="wrap split split--wide-r">
-    <figure class="img-slot r-2-3 reveal">
-      <figcaption class="img-slot__label">
-        <span class="img-slot__id">IMG-03</span>
-        <span class="img-slot__desc">Mongkhon hanging on a hook, or hands wrapped in rope. Low light, quiet.</span>
-        <span class="img-slot__spec">2:3 · the gold moment</span>
-      </figcaption>
-    </figure>
+    <img src="assets/img/img-03.jpg" alt="A fighter training under the bags at Kru Muay Thai" class="r-2-3 reveal" loading="lazy" decoding="async">
     <div class="reveal">
       <p class="eyebrow">Where Muay Thai comes from</p>
       <p class="story gold">Muay Thai is more than 300 years old.</p>
@@ -682,13 +672,13 @@ ul, ol { list-style: none; padding: 0; }
     </div>
 
     <div class="mosaic">
-      <figure class="img-slot r-16-9 reveal"><figcaption class="img-slot__label"><span class="img-slot__id">IMG-04</span><span class="img-slot__desc">Monthly barbecue. People eating together.</span><span class="img-slot__spec">16:9 · wide</span></figcaption></figure>
-      <figure class="img-slot r-1-1 reveal"><figcaption class="img-slot__label"><span class="img-slot__id">IMG-05</span><span class="img-slot__desc">A woman training. Real effort, not posed.</span><span class="img-slot__spec">1:1</span></figcaption></figure>
-      <figure class="img-slot r-1-1 reveal"><figcaption class="img-slot__label"><span class="img-slot__id">IMG-06</span><span class="img-slot__desc">Two students laughing after training.</span><span class="img-slot__spec">1:1</span></figcaption></figure>
-      <figure class="img-slot r-1-1 reveal"><figcaption class="img-slot__label"><span class="img-slot__id">IMG-07</span><span class="img-slot__desc">Hands. Wrapping or taping. Close photo.</span><span class="img-slot__spec">1:1 · texture</span></figcaption></figure>
-      <figure class="img-slot r-1-1 reveal"><figcaption class="img-slot__label"><span class="img-slot__id">IMG-08</span><span class="img-slot__desc">An older student or a beginner in class.</span><span class="img-slot__spec">1:1</span></figcaption></figure>
-      <figure class="img-slot r-4-3 reveal"><figcaption class="img-slot__label"><span class="img-slot__id">IMG-09</span><span class="img-slot__desc">Wide photo of the gym. Full class, bags in use.</span><span class="img-slot__spec">4:3</span></figcaption></figure>
-      <figure class="img-slot r-4-3 reveal"><figcaption class="img-slot__label"><span class="img-slot__id">IMG-10</span><span class="img-slot__desc">A Kru correcting a student's guard.</span><span class="img-slot__spec">4:3</span></figcaption></figure>
+      <img src="assets/img/img-04.jpg" alt="Students training together at Kru Muay Thai gym" class="r-16-9 reveal" loading="lazy" decoding="async">
+      <img src="assets/img/img-05.jpg" alt="A woman training Muay Thai at Kru Muay Thai gym" class="r-1-1 reveal" loading="lazy" decoding="async">
+      <img src="assets/img/img-06.jpg" alt="Students training together at Kru Muay Thai gym" class="r-1-1 reveal" loading="lazy" decoding="async">
+      <img src="assets/img/img-07.jpg" alt="Hands being wrapped before Muay Thai training" class="r-1-1 reveal" loading="lazy" decoding="async">
+      <img src="assets/img/img-08.jpg" alt="A Muay Thai class at Kru Muay Thai gym" class="r-1-1 reveal" loading="lazy" decoding="async">
+      <img src="assets/img/img-09.jpg" alt="Inside Kru Muay Thai gym on Soi Ta-iad, Chalong" class="r-4-3 reveal" loading="lazy" decoding="async">
+      <img src="assets/img/img-10.jpg" alt="A Kru training a student on the pads" class="r-4-3 reveal" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
