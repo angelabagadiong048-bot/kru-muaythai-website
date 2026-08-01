@@ -428,6 +428,15 @@ img[class*="r-"] { width: 100%; height: auto; object-fit: cover; background: var
 
   .hero { min-height: 88vh; }
 
+  /* Touch targets: 26px text links and the 37px logo are too small to hit
+     reliably. Pad them out to ~44px without moving the underline. */
+  .link-more { padding-block: 1.15rem 3px; margin-top: 1.2rem; }
+  .logo { padding-block: 0.3rem; }
+  .nav-toggle { padding-block: 0.6rem; }
+  /* Pad the anchor, not the <li> — padding on the list item isn't tappable */
+  .footer li { padding-block: 0; }
+  .footer li a { display: inline-block; padding-block: 0.7rem; }
+
   .sticky-cta {
     display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
     background: var(--strike); color: var(--paper); text-align: center;
@@ -757,6 +766,28 @@ img[class*="r-"] { width: 100%; height: auto; object-fit: cover; background: var
 
 <!--JS_START--><script>
 /* KRU MUAY THAI — interactions */
+
+// --- Hero video ---
+// Mobile browsers routinely ignore the autoplay attribute even when the video
+// is muted and inline: iOS Low Power Mode, Android data saver, and Chrome's
+// autoplay policy all block it. The result is a frozen poster frame. So ask
+// again from JS, and retry on the first touch if the browser still refuses.
+const heroVideo = document.querySelector('.hero__video');
+if (heroVideo) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
+  } else {
+    heroVideo.muted = true; // must be set as a property before play() on iOS
+    const tryPlay = () => heroVideo.play().catch(() => {});
+    tryPlay();
+    heroVideo.addEventListener('loadeddata', tryPlay, { once: true });
+    ['touchstart', 'click', 'scroll'].forEach((evt) =>
+      document.addEventListener(evt, tryPlay, { once: true, passive: true })
+    );
+  }
+}
 
 // --- Mobile nav ---
 const toggle = document.querySelector('.nav-toggle');

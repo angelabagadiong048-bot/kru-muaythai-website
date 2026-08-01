@@ -1,5 +1,27 @@
 /* KRU MUAY THAI — interactions */
 
+// --- Hero video ---
+// Mobile browsers routinely ignore the autoplay attribute even when the video
+// is muted and inline: iOS Low Power Mode, Android data saver, and Chrome's
+// autoplay policy all block it. The result is a frozen poster frame. So ask
+// again from JS, and retry on the first touch if the browser still refuses.
+const heroVideo = document.querySelector('.hero__video');
+if (heroVideo) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    heroVideo.removeAttribute('autoplay');
+    heroVideo.pause();
+  } else {
+    heroVideo.muted = true; // must be set as a property before play() on iOS
+    const tryPlay = () => heroVideo.play().catch(() => {});
+    tryPlay();
+    heroVideo.addEventListener('loadeddata', tryPlay, { once: true });
+    ['touchstart', 'click', 'scroll'].forEach((evt) =>
+      document.addEventListener(evt, tryPlay, { once: true, passive: true })
+    );
+  }
+}
+
 // --- Mobile nav ---
 const toggle = document.querySelector('.nav-toggle');
 const nav = document.querySelector('.nav');
